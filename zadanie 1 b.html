@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szymon Sługocki - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0b0b0b;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .orange {
+            color: #ff5714;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 9px 22px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            background: #ff5714;
+            color: #fff;
+            border: 1.5px solid #ff5714;
+            transition: 0.25s;
+        }
+
+        .btn:hover {
+            background: transparent;
+            box-shadow: 0 0 15px rgba(255, 87, 20, 0.55);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: #444;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        .btn-ghost:hover {
+            border-color: #ff5714;
+            box-shadow: none;
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .socials a {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid #ff5714;
+            color: #ff5714;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        .socials a:hover {
+            background: #ff5714;
+            color: #fff;
+            box-shadow: 0 0 14px #ff5714;
+        }
+
+        /* Nawigacja */
+        header {
+            padding: 22px 0;
+            background: #0b0b0b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #ff5714;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        nav a:hover {
+            color: #ff5714;
+        }
+
+        /* Sekcja startowa */
+        .hero {
+            padding: 70px 0 90px;
+        }
+
+        .hero-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-info {
+            max-width: 530px;
+        }
+
+        .hero-info h1 {
+            font-size: 42px;
+            color: #ff5714;
+            line-height: 1.15;
+            margin: 4px 0 8px;
+        }
+
+        .hero-info h2 {
+            font-size: 21px;
+            margin-bottom: 16px;
+        }
+
+        .hero-info p {
+            font-size: 13px;
+            color: #b5b5b5;
+            line-height: 1.7;
+        }
+
+        .avatar-round {
+            width: 310px;
+            height: 310px;
+            border-radius: 50%;
+            padding: 10px;
+            border: 3px solid #ff5714;
+            box-shadow: 0 0 35px rgba(255, 87, 20, 0.55), inset 0 0 18px rgba(255, 87, 20, 0.45);
+            flex-shrink: 0;
+        }
+
+        .avatar-round img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 50%;
+        }
+
+        /* Sekcja O mnie */
+        .about {
+            padding: 85px 0;
+        }
+
+        .about-box {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .avatar-sq {
+            width: 310px;
+            height: 325px;
+            border-radius: 14px;
+            border: 2px solid #ff5714;
+            box-shadow: 0 0 30px rgba(255, 87, 20, 0.5);
+            overflow: hidden;
+        }
+
+        .avatar-sq img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .about-info {
+            max-width: 600px;
+        }
+
+        .label {
+            color: #ff5714;
+            font-size: 12px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .about-info h2 {
+            font-size: 29px;
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+        .about-info h4 {
+            color: #ff5714;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .about-info p {
+            font-size: 13px;
+            color: #b5b5b5;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+            margin: 20px 0 26px;
+            font-size: 13px;
+        }
+
+        .meta span {
+            color: #ff5714;
+            font-weight: 600;
+        }
+
+        /* Umiejętności */
+        .skills {
+            padding: 85px 0;
+        }
+
+        .skills-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+        }
+
+        .skills-desc {
+            max-width: 380px;
+        }
+
+        .skills-desc h2 {
+            font-size: 28px;
+            line-height: 1.3;
+            margin-bottom: 14px;
+        }
+
+        .skills-desc p {
+            font-size: 13px;
+            color: #b5b5b5;
+            line-height: 1.7;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 150px);
+            gap: 20px;
+        }
+
+        .skill-item {
+            background: #111;
+            border: 1.5px solid #ff5714;
+            border-radius: 12px;
+            padding: 22px 12px;
+            text-align: center;
+            box-shadow: 0 0 18px rgba(255, 87, 20, 0.25);
+            transition: 0.25s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 26px rgba(255, 87, 20, 0.55);
+        }
+
+        .skill-item i {
+            font-size: 24px;
+            color: #ff5714;
+            margin-bottom: 10px;
+        }
+
+        .skill-item h4 {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .skill-item span {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Projekty */
+        .projects {
+            padding: 80px 0 95px;
+        }
+
+        .projects-top {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 45px;
+        }
+
+        .projects-top h2 {
+            font-size: 32px;
+            color: #ff5714;
+            margin-bottom: 10px;
+        }
+
+        .projects-top p {
+            font-size: 13px;
+            color: #b5b5b5;
+            line-height: 1.7;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: #111;
+            border: 1.5px solid #ff5714;
+            border-radius: 14px;
+            padding: 15px;
+            box-shadow: 0 0 18px rgba(255, 87, 20, 0.25);
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 28px rgba(255, 87, 20, 0.55);
+        }
+
+        .card img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            text-align: center;
+            color: #ff5714;
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .card-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-foot a.code {
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .card-foot a.code:hover {
+            color: #ff5714;
+        }
+
+        .card-foot a.ext {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1.5px solid #ff5714;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .card-foot a.ext:hover {
+            background: #ff5714;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid #1e1e1e;
+            font-size: 12px;
+            color: #777;
+        }
+
+        @media (max-width: 920px) {
+            .hero-box, .about-box, .skills-box {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .socials {
+                justify-content: center;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(2, 145px);
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="wrap nav">
+            <a href="#" class="logo">Portfolio</a>
+            <nav>
+                <a href="#home">Start</a>
+                <a href="#about">O mnie</a>
+                <a href="#skills">Umiejętności</a>
+                <a href="#projects">Projekty</a>
+                <a href="#contact">Kontakt</a>
+            </nav>
+            <a href="#contact" class="btn">Pobierz CV</a>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="wrap hero-box">
+            <div class="hero-info">
+                <div>Cześć, nazywam się</div>
+                <h1>Szymon Sługocki</h1>
+                <h2>I jestem <span class="orange">Programistą |</span></h2>
+                <p>
+                    Robię proste i czytelne strony internetowe w HTML, CSS i JavaScript. Zależy mi na tym, żeby strona dobrze działała na telefonie i komputerze oraz nie miała zbędnego bałaganu w kodzie.
+                </p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="avatar-round">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Szymon Sługocki w garniturze">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="wrap about-box">
+            <div>
+                <div class="avatar-sq">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Szymon Sługocki garnitur">
+                </div>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="about-info">
+                <span class="label">O mnie</span>
+                <h2>Składam pomysły w działające strony WWW</h2>
+                <h4>Programista</h4>
+                <p>
+                    Zajmuję się tworzeniem stron i prostych aplikacji webowych. Lubię przejrzyste układy, czytelny kod i konkretne rozwiązania bez przekombinowania.
+                </p>
+                <p>
+                    Pracuję zarówno samodzielnie, jak i zdalnie z innymi osobami przy projektach. Stale ćwiczę nowe rzeczy w CSS i JavaScript. Kazdy klient jest zawsze zadowolony z efektu końcowego
+                </p>
+
+                <div class="meta">
+                    <div><span>Imię i nazwisko:</span> Szymon Sługocki</div>
+                    <div><span>Lokalizacja:</span> Polska</div>
+                    <div><span>Doświadczenie:</span> 3 lata</div>
+                    <div><span>Email:</span> s.slugocki.dev@gmail.com</div>
+                </div>
+
+                <a href="#" class="btn">Pobierz CV</a>
+                <a href="#contact" class="btn btn-ghost">Zadzwoń do mnie</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <div class="wrap skills-box">
+            <div class="skills-desc">
+                <span class="label">Moje umiejętności</span>
+                <h2>Technologie, z których korzystam na co dzień</h2>
+                <p>
+                    Najlepiej czuję się w budowaniu układów stron w HTML i CSS oraz dodawaniu interakcji w JavaScript. Poniżej orientacyjny poziom w poszczególnych obszarach.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <i class="fab fa-react"></i>
+                    <h4>React.js</h4>
+                    <span>90%</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-js"></i>
+                    <h4>JavaScript</h4>
+                    <span>88%</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-html5"></i>
+                    <h4>HTML5</h4>
+                    <span>95%</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-css3-alt"></i>
+                    <h4>CSS3</h4>
+                    <span>92%</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-bootstrap"></i>
+                    <h4>Bootstrap</h4>
+                    <span>95%</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-wordpress"></i>
+                    <h4>WordPress</h4>
+                    <span>90%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="wrap">
+            <div class="projects-top">
+                <h2>Moje Projekty</h2>
+                <p>
+                    Kilka przykładowych realizacji, na których widać podejście do układu, kolorów i czytelności podstron.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Strony Medyczne">
+                    <h3>Strony Medyczne</h3>
+                    <div class="card-foot">
+                        <a href="#" class="code">Zobacz kod</a>
+                        <a href="#" class="ext"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80" alt="Strony Kosmetyczne">
+                    <h3>Strony Kosmetyczne</h3>
+                    <div class="card-foot">
+                        <a href="#" class="code">Zobacz kod</a>
+                        <a href="#" class="ext"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80" alt="Architektura Wnętrz">
+                    <h3>Architektura Wnętrz</h3>
+                    <div class="card-foot">
+                        <a href="#" class="code">Zobacz kod</a>
+                        <a href="#" class="ext"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="wrap">
+            © 2026 Szymon Sługocki
+        </div>
+    </footer>
+
+</body>
+</html>
